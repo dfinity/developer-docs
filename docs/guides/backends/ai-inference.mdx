@@ -7,7 +7,7 @@ sidebar:
 
 import { Tabs, TabItem } from '@astrojs/starlight/components';
 
-The LLM canister is a network service that gives ICP canisters access to large language models without relying on HTTPS outcalls to external AI APIs. Your canister calls a shared system canister, which routes inference requests to nodes running model weights on the network. No API keys, no external dependencies: AI inference becomes a native part of your canister logic.
+The LLM canister is a shared service that gives ICP canisters access to large language models with a single canister call. You need no API keys and no HTTPS outcalls of your own: your canister sends a prompt to the LLM canister and receives the model's response.
 
 ## What the LLM canister provides
 
@@ -22,7 +22,21 @@ Currently supported models:
 |-------|-----------|
 | Llama 3.1 8B | `Llama3_1_8B` |
 
-Inference is seeded from ICP's random beacon, making results deterministic per execution round and verifiable by the subnet.
+### How inference runs
+
+The model does not run on ICP nodes. Inference is done by AI workers, which run outside the network:
+
+1. Your canister sends a prompt to the LLM canister.
+2. The LLM canister stores the prompt in a queue.
+3. AI workers poll the LLM canister for prompts.
+4. An AI worker runs the model and returns the response to the LLM canister, which returns it to your canister.
+
+For now, DFINITY operates both the LLM canister and the AI workers. See [how it works](https://github.com/caffeinelabs/llm#how-does-it-work) in the LLM canister repository.
+
+This has two consequences for your design:
+
+- **Trust:** the network reaches agreement on the response the LLM canister receives, but it does not run or verify the inference itself. You rely on the AI worker operator for a correct, unaltered response. If your canister acts on model output (for example, moving assets), treat that output as untrusted input.
+- **Privacy:** whoever operates an AI worker can in principle see the prompts, although not which canister or user sent them. Do not send confidential data in prompts.
 
 **Cycles cost:** Inference is free during the initial rollout period. Pricing will be announced before the free period ends.
 
@@ -33,12 +47,12 @@ Using the LLM canister is different from calling an external AI API via [HTTPS o
 | | LLM canister | HTTPS outcalls to external AI |
 |---|---|---|
 | API keys required | No | Yes |
-| Inference runs | Onchain (ICP nodes) | External provider (OpenAI, Anthropic, etc.) |
-| Response determinism | Yes (random beacon seeded) | No |
-| Model choice | ICP-hosted models only | Any provider's API |
+| Inference runs | AI workers outside the network, operated by DFINITY | External provider (OpenAI, Anthropic, etc.) |
+| Who you trust for the response | The AI worker operator (DFINITY) | The external provider |
+| Model choice | Models offered by the LLM canister | Any provider's API |
 | Response size | 1000 tokens output limit | Provider-dependent |
 
-Use the LLM canister when you want tamperproof, key-free inference with deterministic results. Use HTTPS outcalls when you need a specific commercial model, larger context windows, or higher output limits.
+Use the LLM canister when you want key-free inference with a simple API and can rely on the AI worker operator. Use HTTPS outcalls when you need a specific commercial model, larger context windows, or higher output limits.
 
 ## Add the dependency
 
@@ -295,4 +309,4 @@ Both examples include a browser UI and can be deployed to mainnet in a single co
 - [Data persistence](data-persistence.md): persist conversation history across canister upgrades using stable memory
 - [App architecture](../../getting-started/app-architecture.md): understand where AI inference fits in a multi-canister application
 
-{/* Upstream: informed by dfinity/examples: rust/llm_chatbot, motoko/llm_chatbot; limits verified against dfinity/llm */}
+{/* Upstream: informed by dfinity/examples: rust/llm_chatbot, motoko/llm_chatbot; limits and architecture verified against dfinity/llm */}
