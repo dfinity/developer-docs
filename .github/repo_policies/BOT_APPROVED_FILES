@@ -6,6 +6,7 @@
 .sources/motoko
 .sources/VERSIONS
 docs/languages/motoko/*
+sidebar-motoko.mjs
 
 # sync-ii-spec: bumps the Internet Identity submodule and syncs the II spec
 .sources/internetidentity
