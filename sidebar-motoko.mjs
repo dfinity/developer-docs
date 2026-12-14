@@ -9,6 +9,9 @@ export const motokoSidebar = {
       label: "Overview",
     },
     {
+      slug: "languages/motoko/moc-v2-migration",
+    },
+    {
       label: "Fundamentals",
       collapsed: false,
       items: [
@@ -85,9 +88,6 @@ export const motokoSidebar = {
                 },
                 {
                   slug: "languages/motoko/fundamentals/actors/orthogonal-persistence/enhanced",
-                },
-                {
-                  slug: "languages/motoko/fundamentals/actors/orthogonal-persistence/classical",
                 },
               ],
             },
