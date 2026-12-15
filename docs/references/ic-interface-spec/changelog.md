@@ -8,6 +8,10 @@ sidebar:
 
 ## Changelog {#changelog}
 
+### 0.72.0 (2026-11-30) {$0_72_0}
+* New limits for canister modules: The overall number of exports (1,100) and the
+  total number of imports (200).
+
 ### 0.71.0 (2026-11-23) {$0_71_0}
 * New field `args_hash` of a code deployment in the canister history, holding the SHA-256 hash of the
   argument `arg` of `install_code` (and `install_chunked_code`) that was passed to the canister's
