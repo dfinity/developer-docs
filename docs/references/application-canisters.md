@@ -290,7 +290,7 @@ For SNS launch configuration and governance setup, see [Launching an SNS](../gui
 
 ## LLM canister
 
-The LLM canister provides AI inference running on the network, using large language models, enabling canisters to generate text, run chat completions, and build AI agents without external API keys.
+The LLM canister gives canisters access to large language models, enabling them to generate text, run chat completions, and build AI agents without external API keys. The model runs on AI workers outside the network, not on ICP nodes; see [how inference runs](../guides/backends/ai-inference.md#how-inference-runs).
 
 | Field | Value |
 |---|---|
