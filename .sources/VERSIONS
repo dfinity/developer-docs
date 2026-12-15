@@ -38,5 +38,5 @@
 # appear in docs before they ship to users.
 # -------------------------------------------------------
 
-motoko                v1.16.1                                                     01aee06
-internetidentity      release-2026-11-06                                         6eda54fa
+motoko                v2.3.0                                                     2fde0c8
+internetidentity      release-2026-12-10                                         718b0abe
