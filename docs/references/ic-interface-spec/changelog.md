@@ -8,6 +8,9 @@ sidebar:
 
 ## Changelog {#changelog}
 
+### Unreleased
+* New limit for canister modules: Active and passive element segments. 
+
 ### 0.72.0 (2026-11-30) {$0_72_0}
 * New limits for canister modules: The overall number of exports (1,100) and the
   total number of imports (200).
