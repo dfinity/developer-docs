@@ -71,7 +71,7 @@ In order for a WebAssembly module to be usable as the code for the canister, it 
 
     -   the total number of imports exceeds 200, or
 
-    -   contain passive element segments, or active element segments that contain more than 1000 entries in total, unless they are lists of function indices at constant offsets within the initial size of a table.
+    -   contain passive element segments, or more than 1000 entries in total across its active element segments, unless all of those segments are lists of function indices at constant offsets within the initial size of a table.
 
 ### Interpretation of numbers
 
