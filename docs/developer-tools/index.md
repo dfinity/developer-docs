@@ -135,6 +135,7 @@ Community-maintained client libraries are available for additional languages:
 | .NET | [`ICP.NET` by Gekctek](https://github.com/Gekctek/ICP.NET) |
 | Elixir | [`icp_agent`](https://github.com/diodechain/icp_agent) |
 | C | [`agent-c` by Zondax](https://github.com/Zondax/icp-client-cpp) |
+| Ruby | [`ic_agent`](https://github.com/tuminfei/ic_agent) |
 
 Community libraries are maintained independently of DFINITY. Check each repository for current status and security review history before using in production.
 
