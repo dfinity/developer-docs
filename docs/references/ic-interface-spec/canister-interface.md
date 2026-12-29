@@ -69,7 +69,9 @@ In order for a WebAssembly module to be usable as the code for the canister, it 
 
     -   the total size of the custom sections (the sum of `<name>` lengths in their names `icp:public <name>` and `icp:private <name>` plus the sum of their content lengths) exceeds 1MiB, or
 
-    -   the total number of imports exceeds 200.
+    -   the total number of imports exceeds 200, or
+
+    -   contain passive element segments, or more than 1000 entries in total across its active element segments, unless all of those segments are lists of function indices at constant offsets within the initial size of a table.
 
 ### Interpretation of numbers
 
